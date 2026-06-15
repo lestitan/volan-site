@@ -1,0 +1,163 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { company, company_address_line } from "../data/site";
+
+const toc = [
+  { id: "definitii", label: "1. Definiții" },
+  { id: "operator", label: "2. Operatorul serviciului" },
+  { id: "serviciu", label: "3. Descrierea serviciului" },
+  { id: "cont", label: "4. Contul de utilizator" },
+  { id: "asigurari", label: "5. RCA și rovinietă" },
+  { id: "plati", label: "6. Plăți" },
+  { id: "utilizare", label: "7. Utilizare acceptabilă" },
+  { id: "proprietate", label: "8. Proprietate intelectuală" },
+  { id: "raspundere", label: "9. Limitarea răspunderii" },
+  { id: "incetare", label: "10. Încetare" },
+  { id: "modificari", label: "11. Modificări" },
+  { id: "lege", label: "12. Legea aplicabilă și litigii" },
+  { id: "contact", label: "13. Contact" },
+];
+---
+
+<Legal
+  title="Termeni și Condiții"
+  description="Regulamentul de utilizare a aplicației Volan."
+  toc={toc}
+>
+  <p>
+    Acești Termeni și Condiții („Termenii”) reglementează utilizarea aplicației mobile și a
+    serviciilor <strong>Volan</strong> („Aplicația”, „Serviciul”). Prin crearea unui cont sau prin
+    utilizarea Aplicației, confirmi că ai citit, ai înțeles și ești de acord cu acești Termeni. Dacă
+    nu ești de acord, te rugăm să nu folosești Serviciul.
+  </p>
+
+  <h2 id="definitii">1. Definiții</h2>
+  <ul>
+    <li><strong>Operator</strong> — {company.legalName}, furnizorul Aplicației (datele complete la pct. 2).</li>
+    <li><strong>Utilizator</strong> — orice persoană care creează un cont sau folosește Aplicația.</li>
+    <li><strong>Conținut</strong> — datele introduse de Utilizator (vehicule, documente, istoric) și conținutul pus la dispoziție de Operator.</li>
+    <li><strong>Parteneri</strong> — asigurători, distribuitori de rovinietă, procesatori de plăți și alți furnizori prin care se livrează anumite servicii.</li>
+  </ul>
+
+  <h2 id="operator">2. Operatorul serviciului</h2>
+  <p>Serviciul Volan este operat de:</p>
+  <ul>
+    <li><strong>{company.legalName}</strong></li>
+    <li>CUI: {company.cui}</li>
+    <li>Nr. de ordine în Registrul Comerțului: {company.regCom} (EUID {company.euid})</li>
+    <li>Sediu profesional: {company_address_line}</li>
+    <li>E-mail: <a href={`mailto:${company.email}`}>{company.email}</a></li>
+    <li>Telefon: <a href={`tel:${company.phoneE164}`}>{company.phone}</a></li>
+  </ul>
+
+  <h2 id="serviciu">3. Descrierea serviciului</h2>
+  <p>
+    Volan este o aplicație pentru proprietarii de autovehicule din România care permite, printre
+    altele: adăugarea și gestionarea vehiculelor (inclusiv prin scanarea certificatului de
+    înmatriculare), urmărirea termenelor (ITP, RCA, rovinietă, permis, carte de identitate) cu
+    notificări înainte de expirare, păstrarea istoricului de service, completarea constatării
+    amiabile digitale, stocarea documentelor și un asistent conversațional. Anumite funcționalități
+    permit obținerea de oferte și achiziția de servicii (RCA, rovinietă) prin Parteneri.
+  </p>
+  <p>
+    Operatorul depune eforturi rezonabile pentru disponibilitatea și acuratețea Serviciului, dar nu
+    garantează funcționarea neîntreruptă sau lipsită de erori. Notificările privind termenele au rol
+    de asistență și nu înlocuiesc responsabilitatea Utilizatorului de a-și respecta obligațiile
+    legale (ITP, asigurare, rovinietă etc.).
+  </p>
+
+  <h2 id="cont">4. Contul de utilizator</h2>
+  <ul>
+    <li>Pentru a folosi Serviciul trebuie să ai cel puțin 18 ani și capacitate deplină de exercițiu.</li>
+    <li>Te angajezi să furnizezi informații corecte și să le menții actualizate.</li>
+    <li>Ești responsabil pentru păstrarea confidențialității datelor de autentificare și pentru activitatea desfășurată prin contul tău.</li>
+    <li>Ne poți anunța oricând despre o utilizare neautorizată a contului la adresa de e-mail de mai sus.</li>
+  </ul>
+
+  <h2 id="asigurari">5. RCA și rovinietă</h2>
+  <p>
+    Pentru serviciile de asigurare (RCA), Operatorul acționează ca <strong>intermediar</strong>, în
+    baza înregistrării/autorizării în registrul intermediarilor în asigurări
+    <span class="placeholder">[nr. înregistrare ASF/RAF — de completat]</span>, sub supravegherea
+    Autorității de Supraveghere Financiară (ASF). Furnizorul poliței și asigurătorul rămân societatea
+    de asigurare care emite contractul; condițiile de asigurare aplicabile sunt cele din polița emisă.
+  </p>
+  <p>
+    Rovinieta este intermediată prin distribuitor autorizat
+    <span class="placeholder">[denumire distribuitor — de completat]</span>, tarifele fiind cele
+    stabilite de CNAIR. Volan facilitează achiziția și îți livrează confirmarea/documentul
+    electronic.
+  </p>
+  <p>
+    Înainte de achiziție, ai obligația să verifici corectitudinea datelor (date vehicul, perioadă,
+    titular). Erorile rezultate din date incorecte introduse de Utilizator sunt în responsabilitatea
+    acestuia.
+  </p>
+
+  <h2 id="plati">6. Plăți</h2>
+  <p>
+    Plățile pentru serviciile achiziționate se procesează prin <strong>Netopia Payments</strong>
+    (procesator autorizat). Operatorul nu stochează datele cardului tău — acestea sunt introduse pe
+    pagina securizată a procesatorului. Prețurile afișate includ taxele aplicabile, dacă nu se
+    specifică altfel. Condițiile de livrare și retur sunt detaliate în
+    <a href="/livrare-retur">Politica de Livrare și Retur</a>.
+  </p>
+
+  <h2 id="utilizare">7. Utilizare acceptabilă</h2>
+  <p>Te angajezi să nu:</p>
+  <ul>
+    <li>folosești Serviciul în scopuri ilegale sau frauduloase;</li>
+    <li>introduci date false ori care aparțin altei persoane fără drept;</li>
+    <li>încerci să accesezi neautorizat sistemele, să le perturbi sau să le supui unei sarcini excesive;</li>
+    <li>copiezi, modifici sau distribui conținutul Aplicației fără acord;</li>
+    <li>utilizezi mijloace automate pentru a extrage date din Serviciu.</li>
+  </ul>
+
+  <h2 id="proprietate">8. Proprietate intelectuală</h2>
+  <p>
+    Aplicația, mărcile, logo-urile, designul, codul și conținutul Operatorului sunt protejate și
+    rămân proprietatea Operatorului sau a licențiatorilor săi. Îți păstrezi drepturile asupra datelor
+    pe care le introduci („Conținutul Utilizatorului”) și ne acorzi o licență limitată, strict
+    necesară pentru furnizarea Serviciului.
+  </p>
+
+  <h2 id="raspundere">9. Limitarea răspunderii</h2>
+  <p>
+    În limitele permise de lege, Operatorul nu răspunde pentru daune indirecte sau pentru pierderi
+    rezultate din: nerespectarea de către Utilizator a termenelor legale, date incorecte introduse de
+    Utilizator, indisponibilități temporare ale Serviciului ori ale Partenerilor. Nicio prevedere nu
+    limitează răspunderea care nu poate fi exclusă legal (de exemplu, în caz de dol sau culpă gravă).
+  </p>
+
+  <h2 id="incetare">10. Încetare</h2>
+  <p>
+    Poți înceta utilizarea oricând și îți poți șterge contul (vezi
+    <a href="/stergere-cont">Ștergerea contului și a datelor</a>). Operatorul poate suspenda sau
+    înceta accesul în cazul încălcării acestor Termeni, cu notificare rezonabilă, cu excepția
+    cazurilor care impun măsuri imediate.
+  </p>
+
+  <h2 id="modificari">11. Modificări</h2>
+  <p>
+    Putem actualiza acești Termeni. Vom afișa data ultimei actualizări, iar pentru modificări
+    semnificative te vom anunța în Aplicație. Continuarea utilizării după intrarea în vigoare a
+    modificărilor reprezintă acceptarea lor.
+  </p>
+
+  <h2 id="lege">12. Legea aplicabilă și soluționarea litigiilor</h2>
+  <p>
+    Acești Termeni sunt guvernați de legea română. Eventualele litigii se soluționează pe cale
+    amiabilă; în lipsa unui acord, sunt competente instanțele din România. Ai dreptul de a te adresa
+    <a href="https://anpc.ro" target="_blank" rel="noopener">Autorității Naționale pentru Protecția
+    Consumatorilor (ANPC)</a> și de a folosi platforma europeană de
+    <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">Soluționare Online a
+    Litigiilor (SOL)</a>.
+  </p>
+
+  <h2 id="contact">13. Contact</h2>
+  <p>
+    Pentru orice întrebare legată de acești Termeni, ne poți scrie la
+    <a href={`mailto:${company.email}`}>{company.email}</a> sau ne poți suna la
+    <a href={`tel:${company.phoneE164}`}>{company.phone}</a>.
+  </p>
+</Legal>

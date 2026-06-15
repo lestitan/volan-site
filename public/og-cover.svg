@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Volan — Mașina ta, în ordine.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#172554"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.2" r="0.7">
+      <stop offset="0" stop-color="#2563EB" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g transform="translate(96,150)">
+    <g fill="none" stroke="#60A5FA" stroke-width="9" stroke-linecap="round">
+      <circle cx="55" cy="55" r="48"/>
+      <line x1="55" y1="55" x2="55" y2="103"/>
+      <line x1="55" y1="55" x2="7" y2="55"/>
+      <line x1="55" y1="55" x2="103" y2="55"/>
+    </g>
+    <circle cx="55" cy="55" r="15" fill="#60A5FA"/>
+    <text x="135" y="78" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="800" fill="#F1F5F9">Volan</text>
+  </g>
+  <text x="96" y="360" font-family="Inter, system-ui, sans-serif" font-size="78" font-weight="800" fill="#F1F5F9" letter-spacing="-2">Mașina ta, în ordine.</text>
+  <text x="96" y="430" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="500" fill="#94A3B8">ITP, RCA, rovinietă, service și constatare amiabilă —</text>
+  <text x="96" y="476" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="500" fill="#94A3B8">toate într-o singură aplicație.</text>
+  <g transform="translate(96,536)">
+    <rect width="250" height="56" rx="28" fill="#2563EB"/>
+    <text x="125" y="36" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">volan.arkheon.tech</text>
+  </g>
+</svg>

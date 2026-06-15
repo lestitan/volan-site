@@ -1,0 +1,63 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { company } from "../data/site";
+
+const toc = [
+  { id: "din-aplicatie", label: "1. Din aplicație" },
+  { id: "prin-email", label: "2. Prin e-mail" },
+  { id: "ce-se-sterge", label: "3. Ce se șterge" },
+  { id: "ce-se-pastreaza", label: "4. Ce se păstrează" },
+  { id: "termen", label: "5. În cât timp" },
+];
+---
+
+<Legal
+  title="Ștergerea contului și a datelor"
+  description="Cum îți poți șterge contul Volan și datele asociate."
+  toc={toc}
+>
+  <p>
+    Îți poți șterge oricând contul Volan și datele asociate. Mai jos găsești cum și ce se întâmplă cu
+    datele tale.
+  </p>
+
+  <h2 id="din-aplicatie">1. Direct din aplicație</h2>
+  <ol>
+    <li>Deschide aplicația <strong>Volan</strong>.</li>
+    <li>Mergi la <strong>Profil</strong>.</li>
+    <li>Alege <strong>„Șterge contul definitiv”</strong>.</li>
+    <li>Confirmă. Vei primi o confirmare a ștergerii.</li>
+  </ol>
+  <p>Tot din Profil poți folosi opțiunea <strong>„Exportă datele mele”</strong> înainte de ștergere.</p>
+
+  <h2 id="prin-email">2. Prin e-mail</h2>
+  <p>
+    Dacă nu mai ai acces la aplicație, trimite o cerere de la adresa de e-mail asociată contului către
+    <a href={`mailto:${company.email}`}>{company.email}</a>, cu subiectul „Ștergere cont”. Putem cere
+    o verificare a identității pentru a-ți proteja datele.
+  </p>
+
+  <h2 id="ce-se-sterge">3. Ce date se șterg</h2>
+  <ul>
+    <li>Contul și datele de profil (nume, e-mail, telefon, CNP, adresă, permis);</li>
+    <li>Vehiculele, termenele, istoricul de service și documentele încărcate;</li>
+    <li>Conversațiile cu asistentul;</li>
+    <li>Constatările amiabile la care ești parte, în măsura permisă legal.</li>
+  </ul>
+
+  <h2 id="ce-se-pastreaza">4. Ce date se păstrează (și de ce)</h2>
+  <p>
+    Anumite date trebuie păstrate pentru perioada impusă de lege, chiar și după ștergerea contului —
+    de exemplu, înregistrările <strong>financiare</strong> (facturi/plăți) și cele aferente
+    <strong>polițelor de asigurare</strong>. Acestea se păstrează strict pe durata legală, apoi se
+    șterg sau se anonimizează.
+  </p>
+
+  <h2 id="termen">5. În cât timp</h2>
+  <p>
+    Ștergerea din aplicație este, de regulă, imediată pentru datele eligibile. Cererile prin e-mail se
+    soluționează fără întârziere nejustificată, în termenele prevăzute de GDPR (de regulă în maximum
+    30 de zile). Pentru detalii despre prelucrarea datelor, vezi
+    <a href="/confidentialitate">Politica de Confidențialitate</a>.
+  </p>
+</Legal>

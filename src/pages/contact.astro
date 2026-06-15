@@ -1,0 +1,172 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { company, company_address_line } from "../data/site";
+---
+
+<Base title="Contact" description="Date de contact și informații despre firmă pentru aplicația Volan.">
+  <section class="section">
+    <div class="container">
+      <div class="contact-head">
+        <span class="eyebrow">Contact</span>
+        <h1>Vorbește cu noi</h1>
+        <p class="section-lead">
+          Ai o întrebare despre aplicație, o comandă sau datele tale? Suntem aici să te ajutăm.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- canale rapide -->
+        <div class="contact-cards">
+          <a class="contact-card card" href={`mailto:${company.email}`}>
+            <span class="cc-ic"><Icon name="mail" size={22} /></span>
+            <div>
+              <p class="cc-label">E-mail suport</p>
+              <p class="cc-value">{company.email}</p>
+            </div>
+          </a>
+          <a class="contact-card card" href={`tel:${company.phoneE164}`}>
+            <span class="cc-ic"><Icon name="phone" size={22} /></span>
+            <div>
+              <p class="cc-label">Telefon suport</p>
+              <p class="cc-value">{company.phone}</p>
+            </div>
+          </a>
+          <div class="contact-card card">
+            <span class="cc-ic"><Icon name="pin" size={22} /></span>
+            <div>
+              <p class="cc-label">Sediu profesional</p>
+              <p class="cc-value cc-value--sm">{company_address_line}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- date firmă (obligatoriu) -->
+        <div class="company-card card">
+          <h2>Date de identificare a firmei</h2>
+          <dl class="company-dl">
+            <div><dt>Denumire</dt><dd>{company.legalName}</dd></div>
+            <div><dt>Cod Unic de Înregistrare (CUI)</dt><dd>{company.cui}</dd></div>
+            <div><dt>Nr. Registrul Comerțului</dt><dd>{company.regCom}</dd></div>
+            <div><dt>EUID</dt><dd>{company.euid}</dd></div>
+            <div><dt>Obiect de activitate</dt><dd>CAEN {company.caen}</dd></div>
+            <div><dt>Sediu profesional</dt><dd>{company_address_line}</dd></div>
+            <div><dt>E-mail</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
+            <div><dt>Telefon</dt><dd><a href={`tel:${company.phoneE164}`}>{company.phone}</a></dd></div>
+          </dl>
+          <p class="company-anpc">
+            Soluționarea litigiilor:
+            <a href="https://anpc.ro" target="_blank" rel="noopener">ANPC</a> ·
+            <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">Platforma SOL</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-head {
+    max-width: 56ch;
+    margin-bottom: var(--sp-xxl);
+  }
+  .contact-head h1 {
+    font-size: clamp(2rem, 5vw, var(--fs-title1));
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--sp-xl);
+    align-items: start;
+  }
+  .contact-cards {
+    display: grid;
+    gap: var(--sp-md);
+  }
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-lg);
+    padding: var(--sp-lg);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  a.contact-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+  .cc-ic {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r-md);
+    background: var(--accent-weak);
+    color: var(--accent);
+    flex: none;
+  }
+  .cc-label {
+    margin: 0;
+    font-size: var(--fs-footnote);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+  }
+  .cc-value {
+    margin: 2px 0 0;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .cc-value--sm {
+    font-weight: 500;
+    font-size: var(--fs-subheadline);
+    color: var(--text-secondary);
+  }
+  .company-card {
+    padding: var(--sp-xl);
+  }
+  .company-card h2 {
+    font-size: var(--fs-title3);
+    margin-bottom: var(--sp-lg);
+  }
+  .company-dl {
+    margin: 0;
+    display: grid;
+    gap: 0;
+  }
+  .company-dl > div {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: var(--sp-md) 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .company-dl dt {
+    font-size: var(--fs-footnote);
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .company-dl dd {
+    margin: 0;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .company-anpc {
+    margin: var(--sp-lg) 0 0;
+    font-size: var(--fs-subheadline);
+    color: var(--text-secondary);
+  }
+  @media (min-width: 560px) {
+    .company-dl > div {
+      grid-template-columns: 220px 1fr;
+      align-items: baseline;
+      gap: var(--sp-lg);
+    }
+  }
+  @media (min-width: 920px) {
+    .contact-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+  }
+</style>

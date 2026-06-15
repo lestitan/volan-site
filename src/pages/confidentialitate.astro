@@ -1,0 +1,140 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { company, company_address_line } from "../data/site";
+
+const toc = [
+  { id: "operator", label: "1. Operatorul datelor" },
+  { id: "date", label: "2. Ce date prelucrăm" },
+  { id: "scopuri", label: "3. Scopuri și temeiuri" },
+  { id: "destinatari", label: "4. Destinatari și împuterniciți" },
+  { id: "transfer", label: "5. Locul de stocare" },
+  { id: "durata", label: "6. Cât timp păstrăm datele" },
+  { id: "drepturi", label: "7. Drepturile tale" },
+  { id: "securitate", label: "8. Securitate" },
+  { id: "minori", label: "9. Minori" },
+  { id: "modificari", label: "10. Modificări" },
+  { id: "contact", label: "11. Contact și plângeri" },
+];
+---
+
+<Legal
+  title="Politică de Confidențialitate"
+  description="Cum prelucrează Volan datele tale cu caracter personal, conform GDPR."
+  toc={toc}
+>
+  <p>
+    Confidențialitatea ta este importantă pentru noi. Această politică explică ce date cu caracter
+    personal prelucrăm prin aplicația <strong>Volan</strong>, în ce scopuri, pe ce temeiuri legale și
+    ce drepturi ai, în conformitate cu Regulamentul (UE) 2016/679 (<strong>GDPR</strong>) și
+    legislația română aplicabilă.
+  </p>
+
+  <h2 id="operator">1. Operatorul datelor</h2>
+  <ul>
+    <li><strong>{company.legalName}</strong></li>
+    <li>CUI: {company.cui} · Nr. Reg. Com.: {company.regCom}</li>
+    <li>Sediu: {company_address_line}</li>
+    <li>Date de contact pentru protecția datelor: <a href={`mailto:${company.email}`}>{company.email}</a></li>
+  </ul>
+
+  <h2 id="date">2. Ce date prelucrăm</h2>
+  <p>În funcție de modul în care folosești Aplicația, putem prelucra:</p>
+  <ul>
+    <li><strong>Date de cont</strong>: nume, adresă de e-mail, număr de telefon, identificatori de autentificare (inclusiv prin Apple sau Google).</li>
+    <li><strong>Date de identificare</strong>: CNP, serie și număr act de identitate, imagini ale documentelor scanate (buletin, permis, talon), adresă de domiciliu, județ.</li>
+    <li><strong>Date despre vehicul</strong>: număr de înmatriculare, VIN, marcă, model, date tehnice, ITP, asigurări, rovinietă, istoric de service.</li>
+    <li><strong>Date de utilizare a asistentului</strong>: conținutul conversațiilor cu asistentul, pentru a-ți oferi răspunsuri și a executa acțiunile cerute.</li>
+    <li><strong>Date privind constatarea amiabilă</strong>: detalii despre accident, părți implicate, asigurători, semnături electronice.</li>
+    <li><strong>Date de plată</strong>: procesate de Netopia. Nu stocăm datele cardului tău.</li>
+    <li><strong>Date tehnice</strong>: minim necesare pentru funcționarea și securitatea aplicației.</li>
+  </ul>
+
+  <h2 id="scopuri">3. Scopuri și temeiuri legale</h2>
+  <table>
+    <thead>
+      <tr><th>Scop</th><th>Temei legal (GDPR)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Crearea și administrarea contului; furnizarea funcțiilor aplicației</td><td>Executarea contractului (art. 6(1)(b))</td></tr>
+      <tr><td>Notificări privind expirarea ITP, RCA, rovinietă etc.</td><td>Executarea contractului / interes legitim (art. 6(1)(b)/(f))</td></tr>
+      <tr><td>Intermedierea și achiziția de RCA și rovinietă</td><td>Executarea contractului (art. 6(1)(b)); obligații legale (art. 6(1)(c))</td></tr>
+      <tr><td>Prelucrarea CNP și a actelor de identitate</td><td>Executarea contractului și obligații legale specifice asigurărilor</td></tr>
+      <tr><td>Procesarea plăților și facturare</td><td>Executarea contractului; obligație legală (art. 6(1)(c))</td></tr>
+      <tr><td>Securitate, prevenirea fraudei, îmbunătățirea serviciului</td><td>Interes legitim (art. 6(1)(f))</td></tr>
+      <tr><td>Comunicări de marketing (dacă e cazul)</td><td>Consimțământ (art. 6(1)(a)), revocabil oricând</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="destinatari">4. Destinatari și împuterniciți</h2>
+  <p>Putem dezvălui date, strict în scopurile de mai sus, către:</p>
+  <ul>
+    <li><strong>Societăți de asigurare și intermediari</strong> — pentru obținerea ofertelor și emiterea polițelor RCA;</li>
+    <li><strong>Distribuitorul de rovinietă</strong> — pentru achiziția rovinietei;</li>
+    <li><strong>Netopia Payments</strong> — pentru procesarea plăților;</li>
+    <li><strong>Furnizorul de găzduire în cloud (Microsoft Azure)</strong> — pentru stocarea și rularea serviciului în UE/SEE;</li>
+    <li><strong>Furnizori de notificări push</strong> (Apple, Google) — pentru livrarea notificărilor;</li>
+    <li><strong>Autorități publice</strong> — când există o obligație legală.</li>
+  </ul>
+  <p>Acești destinatari prelucrează datele în calitate de împuterniciți sau operatori, pe baza unor acorduri conforme GDPR.</p>
+
+  <h2 id="transfer">5. Locul de stocare</h2>
+  <p>
+    Datele sunt stocate și prelucrate în cadrul Uniunii Europene / Spațiului Economic European
+    (regiuni Azure din UE). Dacă vreun transfer în afara SEE devine necesar, acesta se va realiza
+    numai cu garanții adecvate (de exemplu, clauze contractuale standard).
+  </p>
+
+  <h2 id="durata">6. Cât timp păstrăm datele</h2>
+  <p>
+    Păstrăm datele cât timp ai un cont activ și pe perioada necesară scopurilor de mai sus. Anumite
+    date (de exemplu, cele financiare și cele aferente polițelor de asigurare) se păstrează pe durata
+    impusă de obligațiile legale, chiar și după ștergerea contului. Restul datelor se șterg sau se
+    anonimizează într-un termen rezonabil după încetarea relației.
+  </p>
+
+  <h2 id="drepturi">7. Drepturile tale</h2>
+  <p>Conform GDPR, ai dreptul la:</p>
+  <ul>
+    <li><strong>acces</strong> la datele tale și o copie a acestora;</li>
+    <li><strong>rectificarea</strong> datelor inexacte;</li>
+    <li><strong>ștergerea</strong> datelor („dreptul de a fi uitat”), în limitele legale;</li>
+    <li><strong>restricționarea</strong> prelucrării;</li>
+    <li><strong>portabilitatea</strong> datelor (export într-un format structurat);</li>
+    <li><strong>opoziție</strong> la prelucrările bazate pe interes legitim;</li>
+    <li><strong>retragerea consimțământului</strong>, când prelucrarea se bazează pe consimțământ.</li>
+  </ul>
+  <p>
+    Îți poți exercita aceste drepturi direct din aplicație (export și ștergere cont) sau scriindu-ne
+    la <a href={`mailto:${company.email}`}>{company.email}</a>. Vezi și pagina
+    <a href="/stergere-cont">Ștergerea contului și a datelor</a>.
+  </p>
+
+  <h2 id="securitate">8. Securitate</h2>
+  <p>
+    Aplicăm măsuri tehnice și organizatorice adecvate. Datele sensibile (de exemplu CNP, acte de
+    identitate, adresă, permis) sunt <strong>criptate în repaus</strong> (AES-256-GCM), accesul este
+    restricționat, iar comunicațiile sunt securizate. Niciun sistem nu este perfect; te încurajăm să
+    folosești o parolă puternică și să ne anunți imediat orice suspiciune de acces neautorizat.
+  </p>
+
+  <h2 id="minori">9. Minori</h2>
+  <p>
+    Serviciul se adresează persoanelor de cel puțin 18 ani. Nu colectăm cu bună știință date de la
+    minori. Dacă afli că un minor ne-a furnizat date, te rugăm să ne contactezi pentru ștergere.
+  </p>
+
+  <h2 id="modificari">10. Modificări</h2>
+  <p>
+    Putem actualiza această politică. Vom afișa data ultimei actualizări, iar pentru modificări
+    semnificative te vom informa în aplicație.
+  </p>
+
+  <h2 id="contact">11. Contact și plângeri</h2>
+  <p>
+    Pentru orice solicitare privind datele tale, scrie-ne la
+    <a href={`mailto:${company.email}`}>{company.email}</a>. Ai de asemenea dreptul de a depune o
+    plângere la <strong>Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter
+    Personal (ANSPDCP)</strong> —
+    <a href="https://www.dataprotection.ro" target="_blank" rel="noopener">dataprotection.ro</a>.
+  </p>
+</Legal>

@@ -1,0 +1,45 @@
+---
+interface Props {
+  size?: number;
+  withWordmark?: boolean;
+}
+const { size = 30, withWordmark = true } = Astro.props;
+---
+
+<span class="logo" aria-label="Volan">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 48 48"
+    fill="none"
+    aria-hidden="true"
+    class="logo-mark"
+  >
+    <g stroke="currentColor" stroke-width="3.4" stroke-linecap="round">
+      <circle cx="24" cy="24" r="18" />
+      <line x1="24" y1="24" x2="24" y2="42" />
+      <line x1="24" y1="24" x2="6" y2="24" />
+      <line x1="24" y1="24" x2="42" y2="24" />
+    </g>
+    <circle cx="24" cy="24" r="5.4" fill="currentColor" />
+  </svg>
+  {withWordmark && <span class="logo-word">Volan</span>}
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-sm);
+    color: var(--accent);
+  }
+  .logo-mark {
+    flex: none;
+  }
+  .logo-word {
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+</style>

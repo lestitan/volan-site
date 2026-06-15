@@ -1,0 +1,130 @@
+---
+import Logo from "./Logo.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { nav } from "../data/site";
+---
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="/" class="nav-logo" aria-label="Volan — acasă"><Logo /></a>
+
+    <nav class="nav-links" aria-label="Navigare principală">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+
+    <div class="nav-actions">
+      <ThemeToggle />
+      <a href="/#descarca" class="btn btn-primary nav-cta">Descarcă</a>
+      <button class="nav-burger" type="button" aria-label="Deschide meniul" aria-expanded="false" data-burger>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="nav-mobile" aria-label="Navigare mobilă" data-mobile-menu>
+    {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    <a href="/#descarca" class="btn btn-primary">Descarcă aplicația</a>
+  </nav>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav-h);
+    gap: var(--sp-lg);
+  }
+  .nav-logo:hover {
+    text-decoration: none;
+  }
+  .nav-links {
+    display: none;
+    gap: var(--sp-xl);
+    margin-inline: auto;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: var(--fs-callout);
+  }
+  .nav-links a:hover {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-sm);
+  }
+  .nav-cta {
+    display: none;
+  }
+  .nav-burger {
+    display: inline-grid;
+    gap: 4px;
+    width: 40px;
+    height: 40px;
+    place-content: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-pill);
+    cursor: pointer;
+  }
+  .nav-burger span {
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+  }
+  .nav-mobile {
+    display: none;
+    flex-direction: column;
+    gap: var(--sp-md);
+    padding: var(--sp-lg) var(--sp-xl) var(--sp-xl);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-mobile.open {
+    display: flex;
+  }
+  .nav-mobile a {
+    color: var(--text-primary);
+    font-weight: 500;
+    padding: var(--sp-xs) 0;
+  }
+  @media (min-width: 880px) {
+    .nav-links {
+      display: flex;
+    }
+    .nav-cta {
+      display: inline-flex;
+    }
+    .nav-burger {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const burger = document.querySelector("[data-burger]");
+  const menu = document.querySelector("[data-mobile-menu]");
+  burger?.addEventListener("click", () => {
+    const open = menu?.classList.toggle("open");
+    burger.setAttribute("aria-expanded", String(!!open));
+  });
+  menu?.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => {
+      menu.classList.remove("open");
+      burger?.setAttribute("aria-expanded", "false");
+    }),
+  );
+</script>

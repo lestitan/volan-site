@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://volan.arkheon.tech/sitemap-index.xml

@@ -1,0 +1,301 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  variant?: "home" | "chat";
+  class?: string;
+}
+const { variant = "home", class: cls = "" } = Astro.props;
+---
+
+<div class={`phone ${cls}`} aria-hidden="true">
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      {
+        variant === "home" && (
+          <div class="scr">
+            <div class="scr-top">
+              <div>
+                <p class="scr-hello">Bună, David</p>
+                <p class="scr-sub">Mașina ta, în ordine.</p>
+              </div>
+              <span class="scr-avatar">DL</span>
+            </div>
+
+            <p class="scr-section">Necesită atenție</p>
+            <div class="row" data-u="soon">
+              <span class="row-ic">
+                <Icon name="calendar" size={18} />
+              </span>
+              <div class="row-main">
+                <p class="row-title">ITP · B 123 ABC</p>
+                <p class="row-sub">Expiră în 5 zile</p>
+              </div>
+              <span class="pill">5 zile</span>
+            </div>
+
+            <p class="scr-section">Termene viitoare</p>
+            <div class="row" data-u="upcoming">
+              <span class="row-ic">
+                <Icon name="shield" size={18} />
+              </span>
+              <div class="row-main">
+                <p class="row-title">RCA · B 123 ABC</p>
+                <p class="row-sub">Expiră în 24 de zile</p>
+              </div>
+              <span class="pill">24 zile</span>
+            </div>
+            <div class="row" data-u="ok">
+              <span class="row-ic">
+                <Icon name="ticket" size={18} />
+              </span>
+              <div class="row-main">
+                <p class="row-title">Rovinietă · B 123 ABC</p>
+                <p class="row-sub">Valabilă până pe 03.2027</p>
+              </div>
+              <span class="pill">Activă</span>
+            </div>
+
+            <div class="quick">
+              <span><Icon name="scan" size={18} /> Scanează</span>
+              <span><Icon name="shield" size={18} /> RCA</span>
+              <span><Icon name="crash" size={18} /> Accident</span>
+            </div>
+          </div>
+        )
+      }
+      {
+        variant === "chat" && (
+          <div class="scr">
+            <div class="scr-top">
+              <div>
+                <p class="scr-hello">Asistent Volan</p>
+                <p class="scr-sub">Mereu la îndemână</p>
+              </div>
+              <span class="scr-avatar scr-avatar--ai">
+                <Icon name="sparkles" size={18} />
+              </span>
+            </div>
+
+            <div class="bubble user">Când îmi expiră ITP-ul?</div>
+            <div class="toolchip">
+              <Icon name="bolt" size={14} /> get_expirations
+            </div>
+            <div class="bubble ai">
+              ITP-ul pentru <strong>B 123 ABC</strong> expiră pe <strong>12 august 2026</strong> —
+              peste 58 de zile. Vrei să-ți amintesc cu 7 zile înainte?
+            </div>
+            <div class="bubble user">Da, și caută o ofertă RCA</div>
+            <div class="toolchip">
+              <Icon name="bolt" size={14} /> start_rca_quote
+            </div>
+            <div class="bubble ai">Am găsit 3 oferte. Cea mai bună: 412 lei / an, decontare directă.</div>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .phone {
+    --u-soon: var(--urgency-soon);
+    --u-upcoming: var(--urgency-upcoming);
+    --u-ok: var(--urgency-ok);
+    width: min(300px, 78vw);
+    margin-inline: auto;
+  }
+  .phone-frame {
+    position: relative;
+    border-radius: 38px;
+    padding: 12px;
+    background: linear-gradient(160deg, #1e293b, #0b1220);
+    box-shadow: var(--shadow-sheet), 0 40px 80px -30px rgba(37, 99, 235, 0.5);
+  }
+  .phone-notch {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 22px;
+    border-radius: var(--r-pill);
+    background: #0b1220;
+    z-index: 2;
+  }
+  .phone-screen {
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--bg);
+    aspect-ratio: 9 / 19;
+  }
+  .scr {
+    padding: 38px 16px 18px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .scr-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .scr-hello {
+    font-weight: 800;
+    font-size: 17px;
+    margin: 0;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+  .scr-sub {
+    margin: 2px 0 0;
+    color: var(--text-tertiary);
+    font-size: 12px;
+  }
+  .scr-avatar {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-pill);
+    background: var(--accent-weak);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .scr-section {
+    margin: 6px 0 0;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--r-md);
+    padding: 10px;
+  }
+  .row[data-u="soon"] {
+    border-left-color: var(--u-soon);
+  }
+  .row[data-u="upcoming"] {
+    border-left-color: var(--u-upcoming);
+  }
+  .row[data-u="ok"] {
+    border-left-color: var(--u-ok);
+  }
+  .row-ic {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--r-sm);
+    background: var(--accent-weak);
+    color: var(--accent);
+    flex: none;
+  }
+  .row-main {
+    flex: 1;
+    min-width: 0;
+  }
+  .row-title {
+    margin: 0;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .row-sub {
+    margin: 1px 0 0;
+    color: var(--text-secondary);
+    font-size: 11px;
+  }
+  .pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: var(--r-pill);
+    background: var(--accent-weak);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .row[data-u="soon"] .pill {
+    background: var(--warning-soft);
+    color: #92400e;
+  }
+  .row[data-u="ok"] .pill {
+    background: var(--success-soft);
+    color: #166534;
+  }
+  .quick {
+    margin-top: auto;
+    display: flex;
+    gap: 6px;
+  }
+  .quick span {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 8px 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .quick span :global(svg) {
+    color: var(--accent);
+  }
+  /* chat */
+  .scr-avatar--ai {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+  .bubble {
+    max-width: 82%;
+    padding: 9px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .bubble.user {
+    align-self: flex-end;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    border-bottom-right-radius: 5px;
+  }
+  .bubble.ai {
+    align-self: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    border-bottom-left-radius: 5px;
+  }
+  .bubble.ai strong {
+    color: var(--accent);
+  }
+  .toolchip {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: ui-monospace, monospace;
+    color: var(--text-secondary);
+    background: var(--accent-weak);
+    border-radius: var(--r-pill);
+    padding: 3px 9px;
+  }
+  .toolchip :global(svg) {
+    color: var(--accent);
+  }
+</style>

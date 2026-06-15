@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+---
+
+<Base title="Pagina nu a fost găsită">
+  <section class="section nf">
+    <div class="container nf-inner">
+      <Logo withWordmark={false} size={56} />
+      <h1>404</h1>
+      <p class="section-lead">Se pare că ai luat-o pe un drum care nu există.</p>
+      <a href="/" class="btn btn-primary">Înapoi la pagina principală</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf-inner {
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: var(--sp-md);
+    padding-block: clamp(40px, 10vw, 96px);
+  }
+  .nf-inner h1 {
+    font-size: clamp(3rem, 12vw, 6rem);
+    margin: var(--sp-md) 0 0;
+  }
+  .nf-inner .btn {
+    margin-top: var(--sp-lg);
+  }
+</style>

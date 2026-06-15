@@ -1,0 +1,77 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: cls = "" } = Astro.props;
+---
+
+<div class={`badges ${cls}`}>
+  <span class="badge" role="img" aria-label="App Store — în curând">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+      <path d="M16.4 12.7c0-2 1.6-3 1.7-3-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.2 2-1.4 2.4-.4 6 1 8 .7.9 1.4 2 2.4 2 1 0 1.3-.6 2.5-.6s1.5.6 2.5.6 1.7-.9 2.3-1.9c.7-1 1-2 1-2.1 0 0-2-.8-2-3Zm-2-5.7c.5-.7.9-1.6.8-2.6-.8 0-1.8.6-2.4 1.2-.5.6-1 1.5-.8 2.4.9.1 1.8-.4 2.4-1Z"/>
+    </svg>
+    <span class="badge-txt">
+      <small>Descarcă din</small>
+      App Store
+    </span>
+    <span class="soon">în curând</span>
+  </span>
+
+  <span class="badge" role="img" aria-label="Google Play — în curând">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path fill="#34A853" d="M3.6 21.4 13.8 11 16.3 13.5 5.9 22.9c-.8.4-1.7.1-2.3-.5Z"/>
+      <path fill="#EA4335" d="M3.6 2.6C3.2 3 3 3.5 3 4.2v15.6c0 .7.2 1.2.6 1.6L13.8 11Z" opacity="0"/>
+      <path fill="currentColor" d="M3.5 2.4c-.3.3-.5.9-.5 1.6v16c0 .7.2 1.3.6 1.6L14 11Z"/>
+      <path fill="#FBBC04" d="m17.8 8.7-3.9 2.3 2.5 2.5 3.9-2.2c.9-.5.9-1.9 0-2.4Z"/>
+      <path fill="#4285F4" d="M3.5 2.4 14 11 16.3 8.5 5.9 1.6c-.9-.6-1.9-.1-2.4.8Z" opacity="0"/>
+    </svg>
+    <span class="badge-txt">
+      <small>Disponibil pe</small>
+      Google Play
+    </span>
+    <span class="soon">în curând</span>
+  </span>
+</div>
+
+<style>
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-md);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    border-radius: var(--r-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    position: relative;
+  }
+  .badge-txt {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .badge-txt small {
+    font-weight: 500;
+    font-size: 0.62rem;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .soon {
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    background: var(--accent-weak);
+    padding: 2px 6px;
+    border-radius: var(--r-pill);
+  }
+</style>

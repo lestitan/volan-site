@@ -1,0 +1,13 @@
+{
+  "name": "Volan",
+  "short_name": "Volan",
+  "description": "Mașina ta, în ordine. ITP, RCA, rovinietă, service și constatare amiabilă într-o singură aplicație.",
+  "lang": "ro",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1220",
+  "theme_color": "#2563EB",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

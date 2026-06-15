@@ -1,0 +1,542 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PhoneMockup from "../components/PhoneMockup.astro";
+import StoreBadges from "../components/StoreBadges.astro";
+
+const features = [
+  {
+    icon: "scan",
+    title: "Garaj digital",
+    text: "Adaugi mașina scanând talonul — marca, modelul, VIN-ul și seria se completează singure.",
+  },
+  {
+    icon: "bell",
+    title: "Notificări înainte să expire",
+    text: "ITP, RCA și rovinietă urmărite automat. Primești alerte cu 30, 14, 7 și 1 zi înainte.",
+  },
+  {
+    icon: "shield",
+    title: "RCA în câteva minute",
+    text: "Compari oferte de la mai mulți asigurători și cumperi polița direct din aplicație.",
+  },
+  {
+    icon: "ticket",
+    title: "Rovinietă instant",
+    text: "Cumperi rovinieta pentru 1–365 de zile și o primești pe loc, fără drumuri la ghișeu.",
+  },
+  {
+    icon: "crash",
+    title: "Constatare amiabilă digitală",
+    text: "Completezi constatarea cu celălalt șofer, semnați pe telefon și generezi PDF-ul — fără hârtii.",
+  },
+  {
+    icon: "wrench",
+    title: "Istoric de service",
+    text: "Ții evidența reviziilor: piese, manoperă, costuri și kilometraj, mașină cu mașină.",
+  },
+  {
+    icon: "file",
+    title: "Documente la purtător",
+    text: "Scanezi și păstrezi buletinul, permisul, talonul și polițele — criptate, doar pentru tine.",
+  },
+  {
+    icon: "sparkles",
+    title: "Asistent AI",
+    text: "Întrebi în limba română ce te interesează, iar asistentul îți răspunde și acționează.",
+  },
+];
+
+const steps = [
+  {
+    icon: "scan",
+    title: "Scanează talonul",
+    text: "Adaugi mașina în câteva secunde. Volan recunoaște datele din certificatul de înmatriculare.",
+  },
+  {
+    icon: "bell",
+    title: "Primești notificări",
+    text: "Aplicația urmărește toate termenele și te anunță din timp, ca să nu te prindă pe picior greșit.",
+  },
+  {
+    icon: "check-circle",
+    title: "Rezolvi din aplicație",
+    text: "RCA, rovinietă, ITP, service sau constatare amiabilă — totul dintr-un singur loc.",
+  },
+];
+
+const assistantSamples = [
+  "Când îmi expiră ITP-ul?",
+  "Arată-mi garajul",
+  "Vreau o ofertă RCA",
+  "Istoricul de service",
+];
+
+const faqs = [
+  {
+    q: "Cât costă aplicația?",
+    a: "Descărcarea și gestionarea mașinii sunt gratuite. Plătești doar serviciile pe care alegi să le cumperi — de exemplu polița RCA sau rovinieta.",
+  },
+  {
+    q: "Datele mele sunt în siguranță?",
+    a: "Da. Datele sensibile (CNP, acte, adresă) sunt criptate, stocate pe servere în Uniunea Europeană, iar tu le poți exporta sau șterge oricând din aplicație.",
+  },
+  {
+    q: "Pe ce telefoane funcționează?",
+    a: "Volan este disponibil pentru iPhone (iOS) și pentru telefoanele Android, cu aceleași funcționalități pe ambele.",
+  },
+  {
+    q: "Cum cumpăr RCA sau rovinietă?",
+    a: "Direct din aplicație, prin parteneri autorizați. Plata este securizată prin procesatorul Netopia — noi nu stocăm datele cardului.",
+  },
+  {
+    q: "Ce este constatarea amiabilă digitală?",
+    a: "Este formularul oficial de constatare amiabilă, completat pe telefon împreună cu celălalt șofer (care se alătură printr-un cod), semnat electronic și transformat în PDF.",
+  },
+];
+---
+
+<Base>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><Icon name="bolt" size={14} /> Pentru șoferii din România</span>
+        <h1 class="hero-title">Mașina ta,<br /><span class="grad">în ordine.</span></h1>
+        <p class="hero-lead">
+          ITP, RCA, rovinietă, service și constatare amiabilă — toate într-o singură aplicație, cu
+          notificări înainte să expire ceva.
+        </p>
+        <div class="hero-cta">
+          <a href="#descarca" class="btn btn-primary">Descarcă aplicația</a>
+          <a href="#functionalitati" class="btn btn-ghost">Vezi funcționalitățile</a>
+        </div>
+        <ul class="hero-trust">
+          <li><Icon name="lock" size={16} /> Date criptate, în UE</li>
+          <li><Icon name="check" size={16} /> Fără hârtii</li>
+          <li><Icon name="sparkles" size={16} /> Asistent în română</li>
+        </ul>
+      </div>
+      <div class="hero-art reveal">
+        <PhoneMockup variant="home" />
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNCȚIONALITĂȚI -->
+  <section id="functionalitati" class="section">
+    <div class="container">
+      <div class="block-head reveal">
+        <span class="eyebrow">Funcționalități</span>
+        <h2 class="section-title">Tot ce ține de mașină, într-un singur loc</h2>
+        <p class="section-lead">
+          De la primul drum până la următoarea revizie, Volan ține evidența și te anunță din timp.
+        </p>
+      </div>
+      <div class="feature-grid">
+        {
+          features.map((f) => (
+            <article class="feature card reveal">
+              <span class="feature-ic">
+                <Icon name={f.icon} size={22} />
+              </span>
+              <h3 class="feature-title">{f.title}</h3>
+              <p class="feature-text">{f.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CUM FUNCȚIONEAZĂ -->
+  <section id="cum-functioneaza" class="section section-alt">
+    <div class="container">
+      <div class="block-head reveal">
+        <span class="eyebrow">Cum funcționează</span>
+        <h2 class="section-title">Trei pași și ești acoperit</h2>
+      </div>
+      <div class="steps">
+        {
+          steps.map((s, i) => (
+            <article class="step reveal">
+              <span class="step-num">{i + 1}</span>
+              <span class="step-ic">
+                <Icon name={s.icon} size={24} />
+              </span>
+              <h3 class="step-title">{s.title}</h3>
+              <p class="step-text">{s.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ASISTENT AI -->
+  <section id="asistent" class="section">
+    <div class="container assistant">
+      <div class="assistant-copy reveal">
+        <span class="eyebrow"><Icon name="sparkles" size={14} /> Asistent AI</span>
+        <h2 class="section-title">Întrebi în română. Volan rezolvă.</h2>
+        <p class="section-lead">
+          Asistentul înțelege limba română, îți răspunde despre mașina ta și poate acționa în locul
+          tău — cu confirmarea ta înainte de orice modificare.
+        </p>
+        <ul class="assistant-samples">
+          {assistantSamples.map((s) => <li>„{s}”</li>)}
+        </ul>
+        <p class="assistant-note">
+          <Icon name="lock" size={16} /> Modelul rulează pe infrastructura noastră, antrenat special pentru
+          domeniul auto din România.
+        </p>
+      </div>
+      <div class="assistant-art reveal">
+        <PhoneMockup variant="chat" />
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="intrebari" class="section section-alt">
+    <div class="container faq-wrap">
+      <div class="block-head reveal">
+        <span class="eyebrow">Întrebări frecvente</span>
+        <h2 class="section-title">Bine de știut</h2>
+      </div>
+      <div class="faq reveal">
+        {
+          faqs.map((f) => (
+            <details class="faq-item">
+              <summary>
+                {f.q}
+                <span class="faq-chevron"><Icon name="arrow" size={18} /></span>
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- DESCARCĂ / CTA -->
+  <section id="descarca" class="section">
+    <div class="container cta reveal">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <h2 class="cta-title">Ia-ți mașina sub control</h2>
+      <p class="cta-lead">Descarcă Volan și nu mai uita niciodată de un termen.</p>
+      <StoreBadges class="cta-badges" />
+      <p class="cta-fine">Disponibil în curând pe App Store și Google Play.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(40px, 7vw, 88px) clamp(48px, 8vw, 96px);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: -20% -10% auto;
+    height: 120%;
+    background:
+      radial-gradient(40% 50% at 78% 18%, rgba(37, 99, 235, 0.28), transparent 70%),
+      radial-gradient(35% 45% at 12% 8%, rgba(96, 165, 250, 0.22), transparent 70%),
+      radial-gradient(45% 60% at 90% 80%, rgba(29, 78, 216, 0.18), transparent 70%);
+    filter: blur(8px);
+    animation: drift 18s ease-in-out infinite alternate;
+    z-index: 0;
+  }
+  @keyframes drift {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(0, -3%, 0) scale(1.08);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bg {
+      animation: none;
+    }
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 6vw, 56px);
+    align-items: center;
+  }
+  .hero-title {
+    font-size: clamp(2.6rem, 8vw, 4rem);
+    font-weight: 800;
+    margin: 0 0 var(--sp-lg);
+  }
+  .grad {
+    background: linear-gradient(100deg, var(--azure-500), var(--azure-400));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-lead {
+    font-size: var(--fs-title3);
+    color: var(--text-secondary);
+    max-width: 46ch;
+  }
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-md);
+    margin-bottom: var(--sp-xl);
+  }
+  .hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-lg);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .hero-trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-xs);
+    font-size: var(--fs-subheadline);
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+  .hero-trust :global(svg) {
+    color: var(--accent);
+  }
+  @media (min-width: 900px) {
+    .hero-inner {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+  }
+
+  /* blocks */
+  .block-head {
+    max-width: 60ch;
+    margin-bottom: var(--sp-xxl);
+  }
+  .section-alt {
+    background: var(--surface);
+    border-block: 1px solid var(--border);
+  }
+
+  /* features */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--sp-lg);
+  }
+  .feature {
+    padding: var(--sp-xl);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .feature:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sheet);
+    border-color: var(--accent);
+  }
+  .feature-ic {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: var(--r-md);
+    background: var(--accent-weak);
+    color: var(--accent);
+    margin-bottom: var(--sp-lg);
+  }
+  .feature-title {
+    font-size: var(--fs-headline);
+    margin-bottom: var(--sp-sm);
+  }
+  .feature-text {
+    color: var(--text-secondary);
+    font-size: var(--fs-subheadline);
+    margin: 0;
+  }
+
+  /* steps */
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--sp-lg);
+  }
+  .step {
+    position: relative;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: var(--sp-xl);
+  }
+  .step-num {
+    position: absolute;
+    top: var(--sp-lg);
+    right: var(--sp-lg);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent-weak);
+    line-height: 1;
+  }
+  .step-ic {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r-md);
+    background: var(--accent);
+    color: var(--accent-contrast);
+    margin-bottom: var(--sp-lg);
+  }
+  .step-title {
+    font-size: var(--fs-title3);
+    margin-bottom: var(--sp-sm);
+  }
+  .step-text {
+    color: var(--text-secondary);
+    margin: 0;
+    font-size: var(--fs-callout);
+  }
+  @media (min-width: 820px) {
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* assistant */
+  .assistant {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 6vw, 56px);
+    align-items: center;
+  }
+  .assistant-samples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-sm);
+    list-style: none;
+    padding: 0;
+    margin: var(--sp-lg) 0;
+  }
+  .assistant-samples li {
+    background: var(--accent-weak);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: var(--fs-subheadline);
+    padding: 8px 14px;
+    border-radius: var(--r-pill);
+  }
+  .assistant-note {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-sm);
+    color: var(--text-tertiary);
+    font-size: var(--fs-subheadline);
+    margin: 0;
+  }
+  .assistant-note :global(svg) {
+    color: var(--accent);
+    flex: none;
+  }
+  @media (min-width: 900px) {
+    .assistant {
+      grid-template-columns: 1fr 0.9fr;
+    }
+    .assistant-art {
+      order: 2;
+    }
+  }
+
+  /* faq */
+  .faq-wrap {
+    max-width: 820px;
+  }
+  .faq {
+    display: grid;
+    gap: var(--sp-sm);
+  }
+  .faq-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 0 var(--sp-lg);
+  }
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-md);
+    cursor: pointer;
+    list-style: none;
+    padding: var(--sp-lg) 0;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-chevron {
+    flex: none;
+    color: var(--text-tertiary);
+    transition: transform 0.2s ease;
+    transform: rotate(90deg);
+  }
+  .faq-item[open] .faq-chevron {
+    transform: rotate(-90deg);
+    color: var(--accent);
+  }
+  .faq-item p {
+    margin: 0;
+    padding-bottom: var(--sp-lg);
+    color: var(--text-secondary);
+    font-size: var(--fs-callout);
+  }
+
+  /* cta */
+  .cta {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    background: linear-gradient(160deg, var(--azure-600), var(--azure-800));
+    color: #fff;
+    border-radius: var(--r-xl);
+    padding: clamp(40px, 7vw, 72px) var(--sp-xl);
+  }
+  .cta-glow {
+    position: absolute;
+    inset: auto -10% -60% auto;
+    width: 60%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.25), transparent 65%);
+  }
+  .cta-title {
+    position: relative;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    color: #fff;
+  }
+  .cta-lead {
+    position: relative;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: var(--fs-title3);
+    margin-bottom: var(--sp-xl);
+  }
+  .cta-badges {
+    position: relative;
+    justify-content: center;
+  }
+  .cta-fine {
+    position: relative;
+    margin: var(--sp-lg) 0 0;
+    font-size: var(--fs-footnote);
+    color: rgba(255, 255, 255, 0.7);
+  }
+</style>

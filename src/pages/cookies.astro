@@ -1,0 +1,67 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { company } from "../data/site";
+
+const toc = [
+  { id: "ce-sunt", label: "1. Ce sunt cookie-urile" },
+  { id: "ce-folosim", label: "2. Ce folosim" },
+  { id: "fara-tracking", label: "3. Fără urmărire" },
+  { id: "gestionare", label: "4. Cum le gestionezi" },
+  { id: "contact", label: "5. Contact" },
+];
+---
+
+<Legal
+  title="Politică de Cookies"
+  description="Cum folosește site-ul Volan cookie-urile și stocarea locală."
+  toc={toc}
+>
+  <p>
+    Această politică explică modul în care site-ul de prezentare <strong>volan.arkheon.tech</strong>
+    folosește cookie-urile și tehnologii similare (precum <em>localStorage</em>).
+  </p>
+
+  <h2 id="ce-sunt">1. Ce sunt cookie-urile</h2>
+  <p>
+    Cookie-urile sunt fișiere mici stocate în browserul tău. Tehnologii similare, precum
+    <em>localStorage</em>, permit unui site să rețină preferințe pe dispozitivul tău, fără a le trimite
+    către servere.
+  </p>
+
+  <h2 id="ce-folosim">2. Ce folosim</h2>
+  <table>
+    <thead>
+      <tr><th>Nume</th><th>Tip</th><th>Scop</th><th>Durată</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>volan-theme</code></td>
+        <td>localStorage (strict necesar / preferință)</td>
+        <td>Reține tema aleasă (luminos/întunecat).</td>
+        <td>Până la ștergerea manuală</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Aceste informații rămân pe dispozitivul tău și nu sunt folosite pentru a te identifica.</p>
+
+  <h2 id="fara-tracking">3. Fără urmărire</h2>
+  <p>
+    Site-ul de prezentare <strong>nu folosește</strong> cookie-uri de publicitate, de urmărire sau de
+    analiză a terților (de exemplu, nu folosim Google Analytics, pixeli de socializare sau rețele de
+    advertising). De aceea nu afișăm un banner de consimțământ pentru cookie-uri non-esențiale —
+    pentru că nu există astfel de cookie-uri.
+  </p>
+
+  <h2 id="gestionare">4. Cum le gestionezi</h2>
+  <p>
+    Poți șterge sau bloca oricând datele stocate de site din setările browserului tău. Ștergerea
+    preferinței de temă va face ca site-ul să revină la tema implicită (în funcție de setarea
+    sistemului tău de operare).
+  </p>
+
+  <h2 id="contact">5. Contact</h2>
+  <p>
+    Întrebări despre această politică? Scrie-ne la
+    <a href={`mailto:${company.email}`}>{company.email}</a>.
+  </p>
+</Legal>

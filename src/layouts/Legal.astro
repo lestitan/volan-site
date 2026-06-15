@@ -1,0 +1,101 @@
+---
+import Base from "./Base.astro";
+import { legalUpdatedAt } from "../data/site";
+
+interface TocItem {
+  id: string;
+  label: string;
+}
+interface Props {
+  title: string;
+  description?: string;
+  toc?: TocItem[];
+}
+const { title, description, toc = [] } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <section class="legal section">
+    <div class="container legal-head">
+      <a href="/" class="legal-back">← Înapoi la pagina principală</a>
+      <h1>{title}</h1>
+      <p class="legal-updated">Ultima actualizare: {legalUpdatedAt}</p>
+    </div>
+
+    <div class="container legal-body">
+      {
+        toc.length > 0 && (
+          <aside class="legal-toc" aria-label="Cuprins">
+            <p class="legal-toc-title">Cuprins</p>
+            <ol>
+              {toc.map((t) => (
+                <li>
+                  <a href={`#${t.id}`}>{t.label}</a>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        )
+      }
+      <article class="prose">
+        <slot />
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal-head {
+    margin-bottom: var(--sp-xl);
+  }
+  .legal-back {
+    display: inline-block;
+    font-size: var(--fs-subheadline);
+    color: var(--text-secondary);
+    margin-bottom: var(--sp-lg);
+  }
+  .legal-head h1 {
+    font-size: clamp(2rem, 5vw, var(--fs-title1));
+  }
+  .legal-updated {
+    color: var(--text-tertiary);
+    font-size: var(--fs-subheadline);
+    margin: 0;
+  }
+  .legal-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--sp-xxl);
+    align-items: start;
+  }
+  .legal-toc {
+    position: sticky;
+    top: calc(var(--nav-h) + 16px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: var(--sp-lg);
+  }
+  .legal-toc-title {
+    font-size: var(--fs-footnote);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-tertiary);
+    margin: 0 0 var(--sp-sm);
+  }
+  .legal-toc ol {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 6px;
+  }
+  .legal-toc a {
+    font-size: var(--fs-subheadline);
+    color: var(--text-secondary);
+  }
+  @media (min-width: 940px) {
+    .legal-body {
+      grid-template-columns: 240px 1fr;
+    }
+  }
+</style>

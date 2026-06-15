@@ -1,0 +1,50 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<button class="theme-toggle" type="button" aria-label="Comută tema luminos / întunecat" data-theme-toggle>
+  <span class="i-moon"><Icon name="moon" size={20} /></span>
+  <span class="i-sun"><Icon name="sun" size={20} /></span>
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .i-sun {
+    display: none;
+  }
+  :global([data-theme="dark"]) .i-sun {
+    display: inline-flex;
+  }
+  :global([data-theme="dark"]) .i-moon {
+    display: none;
+  }
+</style>
+
+<script>
+  const btn = document.querySelector("[data-theme-toggle]");
+  btn?.addEventListener("click", () => {
+    const root = document.documentElement;
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("volan-theme", next);
+    } catch {
+      /* private mode */
+    }
+  });
+</script>
