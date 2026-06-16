@@ -1,0 +1,71 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { company } from "../data/site";
+
+const toc = [
+  { id: "principiu", label: "1. Principiu" },
+  { id: "inainte", label: "2. Anularea înainte de emitere" },
+  { id: "dupa", label: "3. După emitere" },
+  { id: "cum", label: "4. Cum ceri anularea" },
+  { id: "rambursare", label: "5. Rambursarea" },
+  { id: "contact", label: "6. Contact" },
+];
+---
+
+<Legal
+  title="Politică de Anulare Comandă"
+  description="În ce condiții poți anula o comandă în aplicația Volan și ce se întâmplă cu plata."
+  toc={toc}
+>
+  <p>
+    Această politică explică în ce condiții poți anula o comandă plasată prin aplicația
+    <strong>Volan</strong> (poliță RCA sau rovinietă) și ce se întâmplă cu suma plătită. Este
+    complementară <a href="/livrare-retur">Politicii de Livrare și Retur</a>.
+  </p>
+
+  <h2 id="principiu">1. Principiu</h2>
+  <p>
+    Produsele oferite (RCA, rovinietă) sunt <strong>servicii/documente digitale</strong> emise
+    electronic, de regulă instantaneu după confirmarea plății. Posibilitatea de anulare depinde de
+    momentul în care te afli în fluxul comenzii.
+  </p>
+
+  <h2 id="inainte">2. Anularea înainte de emitere</h2>
+  <ul>
+    <li>Poți renunța oricând la o comandă <strong>înainte de a confirma plata</strong> — pur și simplu nu finalizezi plata pe pagina securizată NETOPIA.</li>
+    <li>Dacă plata a fost inițiată dar comanda <strong>nu a fost încă procesată/emisă</strong>, ne poți cere anularea; dacă documentul nu a fost emis, suma se rambursează integral.</li>
+  </ul>
+
+  <h2 id="dupa">3. După emiterea documentului</h2>
+  <ul>
+    <li>
+      <strong>Rovinietă:</strong> odată activată, rovinieta este un serviciu digital început cu
+      acordul tău expres și, conform OUG nr. 34/2014, nu mai poate fi anulată/returnată.
+    </li>
+    <li>
+      <strong>Poliță RCA:</strong> după emitere se aplică regulile contractului de asigurare și ale
+      legislației specifice (denunțare/reziliere, restituirea primei). Aceste drepturi se exercită în
+      condițiile poliței și, după caz, direct la asigurătorul emitent.
+    </li>
+  </ul>
+
+  <h2 id="cum">4. Cum ceri anularea</h2>
+  <p>
+    Trimite o cerere la <a href={`mailto:${company.email}`}>{company.email}</a> cu numărul comenzii
+    (sau datele vehiculului) și motivul. Confirmăm primirea și îți comunicăm dacă anularea este
+    posibilă în situația ta.
+  </p>
+
+  <h2 id="rambursare">5. Rambursarea</h2>
+  <p>
+    Rambursările aprobate se fac prin aceeași metodă de plată, de regulă în 5–14 zile lucrătoare, în
+    funcție de procesatorul de plăți (NETOPIA) și de banca emitentă a cardului. Detalii suplimentare
+    în <a href="/livrare-retur">Politica de Livrare și Retur</a>.
+  </p>
+
+  <h2 id="contact">6. Contact</h2>
+  <p>
+    {company.legalName} · <a href={`mailto:${company.email}`}>{company.email}</a> ·
+    <a href={`tel:${company.phoneE164}`}>{company.phone}</a>
+  </p>
+</Legal>

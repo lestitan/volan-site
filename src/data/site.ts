@@ -50,6 +50,7 @@ export const legalNav = [
   { href: "/confidentialitate", label: "Confidențialitate (GDPR)" },
   { href: "/cookies", label: "Politică de Cookies" },
   { href: "/livrare-retur", label: "Livrare și Retur" },
+  { href: "/anulare", label: "Anulare comandă" },
   { href: "/stergere-cont", label: "Ștergerea contului" },
   { href: "/contact", label: "Contact" },
 ] as const;
